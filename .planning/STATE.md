@@ -27,14 +27,15 @@ Progress: [██░░░░░░░░] 17%
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| Phase 1 | 1/3 | 2 min | 2 min |
+| Phase 1 | 2/3 | 5 min | 2.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 2 min (01-01)
+- Last 5 plans: 2 min (01-01), 3 min (01-02)
 - Trend: -
 
 *Updated after each plan completion*
 | Phase 01-data-evaluation-harness-and-baseline P01 | 2 | 2 tasks | 7 files |
+| Phase 01-data-evaluation-harness-and-baseline P02 | 3 | 1 task | 3 files |
 
 ## Accumulated Context
 
@@ -51,6 +52,8 @@ Recent decisions affecting current work:
 - Plan 01-01: torchaudio excluded from base requirements; datasets.Audio(sampling_rate=16000) handles 16kHz cast natively
 - [Phase 01-data-evaluation-harness-and-baseline]: Plan 01-01: Used fsicoli/common_voice_17_0 HF mirror with trust_remote_code=True to avoid gated access
 - [Phase 01-data-evaluation-harness-and-baseline]: Plan 01-01: 5% overlap threshold for test deduplication; torchaudio excluded from base requirements
+- [Phase 01-data-evaluation-harness-and-baseline]: Plan 01-02: Never use jiwer.RemovePunctuation() for Punjabi — strips matras (Unicode Mn). Use SubstituteRegexes with Gurmukhi whitelist [^\u0A00-\u0A7F\s] instead
+- [Phase 01-data-evaluation-harness-and-baseline]: Plan 01-02: Separate gurmukhi_transform (word WER) and gurmukhi_char_transform (char CER) jiwer pipelines
 
 ### Pending Todos
 
@@ -65,5 +68,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 01-01-PLAN.md — project scaffold and download_cv.py done; ready for Plan 02 (evaluation harness)
+Stopped at: Completed 01-02-PLAN.md — Gurmukhi-safe WER/CER harness (eval/harness.py) done; ready for Plan 03 (baseline WER)
 Resume file: None

@@ -10,7 +10,7 @@ Requirements for milestone v1.0 — End-to-End Streaming Prototype.
 ### Evaluation & Dataset (EVAL)
 
 - [x] **EVAL-01**: User can download Common Voice Punjabi from Mozilla Data Collective with train/test sentence deduplication applied
-- [ ] **EVAL-02**: User can evaluate any model using a Gurmukhi-safe WER/CER harness (vowel marks preserved, identical normalization across all models)
+- [x] **EVAL-02**: User can evaluate any model using a Gurmukhi-safe WER/CER harness (vowel marks preserved, identical normalization across all models)
 - [ ] **EVAL-03**: User can measure stock whisper-small baseline WER/CER on the deduplicated Punjabi test set
 - [ ] **EVAL-04**: User can verify Sarvam API returns Gurmukhi-script transcripts for pa-IN requests before building evaluation harness
 
@@ -58,7 +58,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | EVAL-01 | Phase 1 | Complete |
-| EVAL-02 | Phase 1 | Pending |
+| EVAL-02 | Phase 1 | Complete |
 | EVAL-03 | Phase 1 | Pending |
 | EVAL-04 | Phase 1 | Pending |
 | TUNE-01 | Phase 2 | Pending |
