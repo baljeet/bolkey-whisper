@@ -12,7 +12,7 @@ Four sequential phases that prove a fine-tuned Whisper model transcribes Punjabi
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Data, Evaluation Harness, and Baseline** - Establish Gurmukhi-safe WER harness and measure stock whisper-small baseline before training
+- [x] **Phase 1: Data, Evaluation Harness, and Baseline** - Establish Gurmukhi-safe WER harness and measure stock whisper-small baseline before training (completed 2026-02-25)
 - [ ] **Phase 2: Fine-Tuning Pipeline** - Fine-tune whisper-small on Punjabi data with LoRA and validate WER improvement on held-out test set
 - [ ] **Phase 3: Model Export and Quality Gate** - Convert to CTranslate2, run three-way WER comparison, and pass quality gate against Sarvam
 - [ ] **Phase 4: Streaming Server, Client, and Latency** - Serve fine-tuned model over WebSocket with VAD gating and validate <2s TTFP
@@ -87,7 +87,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data, Evaluation Harness, and Baseline | 2/3 | In Progress|  |
+| 1. Data, Evaluation Harness, and Baseline | 3/3 | Complete   | 2026-02-25 |
 | 2. Fine-Tuning Pipeline | 0/3 | Not started | - |
 | 3. Model Export and Quality Gate | 0/2 | Not started | - |
 | 4. Streaming Server, Client, and Latency | 0/3 | Not started | - |
