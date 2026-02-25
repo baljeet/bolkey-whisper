@@ -57,26 +57,26 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| EVAL-01 | — | Pending |
-| EVAL-02 | — | Pending |
-| EVAL-03 | — | Pending |
-| EVAL-04 | — | Pending |
-| TUNE-01 | — | Pending |
-| TUNE-02 | — | Pending |
-| TUNE-03 | — | Pending |
-| EXPORT-01 | — | Pending |
-| EXPORT-02 | — | Pending |
-| EXPORT-03 | — | Pending |
-| STREAM-01 | — | Pending |
-| STREAM-02 | — | Pending |
-| STREAM-03 | — | Pending |
-| STREAM-04 | — | Pending |
+| EVAL-01 | Phase 1 | Pending |
+| EVAL-02 | Phase 1 | Pending |
+| EVAL-03 | Phase 1 | Pending |
+| EVAL-04 | Phase 1 | Pending |
+| TUNE-01 | Phase 2 | Pending |
+| TUNE-02 | Phase 2 | Pending |
+| TUNE-03 | Phase 2 | Pending |
+| STREAM-01 | Phase 2 | Pending |
+| EXPORT-01 | Phase 3 | Pending |
+| EXPORT-02 | Phase 3 | Pending |
+| EXPORT-03 | Phase 3 | Pending |
+| STREAM-02 | Phase 4 | Pending |
+| STREAM-03 | Phase 4 | Pending |
+| STREAM-04 | Phase 4 | Pending |
 
 **Coverage:**
 - v1.0 requirements: 14 total
-- Mapped to phases: 0
-- Unmapped: 14 ⚠️ (roadmap not yet created)
+- Mapped to phases: 14
+- Unmapped: 0 (roadmap complete)
 
 ---
 *Requirements defined: 2026-02-25*
-*Last updated: 2026-02-25 after initial definition*
+*Last updated: 2026-02-25 after roadmap creation*
