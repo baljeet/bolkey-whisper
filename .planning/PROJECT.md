@@ -8,6 +8,18 @@ A research and ML engineering project to fine-tune OpenAI's Whisper model for Pu
 
 A fine-tuned Whisper model that transcribes Punjabi speech accurately in near-real-time, without dependency on a third-party API, enabling BolKey to own its STT quality and cost.
 
+## Current Milestone: v1.0 End-to-End Streaming Prototype
+
+**Goal:** Prove a fine-tuned Whisper model beats Sarvam on Punjabi WER and streams transcripts via WebSocket server locally.
+
+**Target features:**
+- Baseline evaluation + dataset assembly
+- Fine-tuning pipeline (HuggingFace Transformers on Punjabi data)
+- Quality evaluation: fine-tuned vs baseline vs Sarvam (beat Sarvam WER)
+- Self-hosted faster-whisper + WebSocket streaming endpoint
+- Python streaming test client
+- Latency measurement (time-to-first-partial, time-to-final)
+
 ## Requirements
 
 ### Validated
@@ -16,21 +28,21 @@ A fine-tuned Whisper model that transcribes Punjabi speech accurately in near-re
 
 ### Active
 
-- [ ] Baseline evaluation: measure current `whisper-base` / `whisper-small` WER on Punjabi test set
+- [ ] Baseline evaluation: measure current `whisper-small` WER on Punjabi test set
 - [ ] Dataset assembly: Common Voice Punjabi + any additional Punjabi audio sources
 - [ ] Fine-tuning pipeline: HuggingFace `transformers` Whisper fine-tuning on Punjabi data
-- [ ] Evaluate fine-tuned model WER vs baseline and vs Sarvam REST (offline benchmark)
-- [ ] Streaming inference prototype: chunk-based VAD (Voice Activity Detection) + Whisper on audio windows
+- [ ] Evaluate fine-tuned model WER vs baseline and vs Sarvam REST (must beat Sarvam offline benchmark)
+- [ ] Self-hosted inference server: faster-whisper + streaming WebSocket endpoint
+- [ ] Streaming test client: Python client that streams audio and receives Punjabi transcripts
 - [ ] Latency measurement: time-to-first-partial and time-to-final on target hardware
-- [ ] Android feasibility assessment: can `whisper-tiny` or `whisper-base` run on-device at acceptable speed?
-- [ ] Export fine-tuned model to ONNX or TFLite for Android inference (if on-device path is viable)
-- [ ] Self-hosted inference server: faster-whisper + streaming WebSocket endpoint (alternative to Sarvam)
 
 ### Out of Scope
 
 - Production Android integration — that lives in `bolkey-android-codespaces`
 - Hindi or English fine-tuning — Punjabi is the primary gap; base Whisper handles Hindi/English adequately
 - Real-time training / online learning — offline fine-tune and deploy only
+- Android feasibility assessment — deferred to v1.1
+- ONNX/TFLite export — deferred to v1.1 (after quality is validated in v1.0)
 
 ## Context
 
@@ -58,4 +70,4 @@ A fine-tuned Whisper model that transcribes Punjabi speech accurately in near-re
 | Evaluate self-hosted vs on-device last | Baseline + fine-tuning first; deployment decision after quality is validated | — Pending |
 
 ---
-*Last updated: 2026-02-22 after initialization*
+*Last updated: 2026-02-25 after milestone v1.0 started*
