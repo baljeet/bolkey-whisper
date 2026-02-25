@@ -1,0 +1,9 @@
+# Phase 1: Data, Evaluation Harness, and Baseline
+# Install: pip install -r requirements.txt
+# Optional for audio resampling: pip install torchaudio
+datasets==4.5.0
+faster-whisper==1.2.1
+jiwer==4.0.0
+httpx>=0.28.0
+soundfile>=0.12.0
+pytest>=8.0.0
