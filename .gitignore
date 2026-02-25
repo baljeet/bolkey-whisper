@@ -1,0 +1,21 @@
+# Dataset cache and audio files — large binary, never commit
+data/cv_pa_raw/
+data/cv_pa_prepared/
+*.tar.gz
+*.mp3
+*.wav
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Env
+.env
+*.env
+venv/
+.venv/
