@@ -14,8 +14,8 @@ def test_gurmukhi_vowel_matra_preserved():
 
 def test_gurmukhi_bindi_preserved():
     """The bindi ਂ (U+0A02) must survive normalization."""
-    # ਪੰ contains bindi on ਪ
-    sample = "ਪੰਜਾਬੀ"
+    # ਸਾਂਝ contains GURMUKHI SIGN BINDI (U+0A02)
+    sample = "ਸਾਂਝ"
     result = _normalize_gurmukhi(sample)
     assert "\u0A02" in result, f"Bindi U+0A02 was stripped: {repr(result)}"
 
