@@ -28,12 +28,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. User can run the WER/CER harness on any set of audio files and confirm Gurmukhi vowel marks are preserved in normalized output (not stripped)
   3. User can produce a baseline WER and CER number for stock whisper-small on the deduplicated Punjabi test set
   4. User can verify that a Sarvam pa-IN API call returns Gurmukhi-script text (not Latin transliteration) before building the evaluation harness around it
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: Download Common Voice Punjabi and build deduplicated HuggingFace Dataset with verified train/val/test splits
-- [ ] 01-02: Build Gurmukhi-safe text normalization function and jiwer WER/CER harness with normalization validation tests
-- [ ] 01-03: Run baseline evaluation — stock whisper-small WER/CER on test set, Sarvam API script verification
+- [ ] 01-01-PLAN.md — Download Common Voice Punjabi and build deduplicated HuggingFace Dataset with verified train/val/test splits
+- [ ] 01-02-PLAN.md — Build Gurmukhi-safe text normalization function and jiwer WER/CER harness with normalization validation tests (TDD)
+- [ ] 01-03-PLAN.md — Run baseline evaluation: stock whisper-small WER/CER on test set and Sarvam API script verification
 
 ### Phase 2: Fine-Tuning Pipeline
 **Goal**: A fine-tuned whisper-small checkpoint exists that improves WER on the held-out Punjabi test set, and the WebSocket server scaffold is ready for integration
