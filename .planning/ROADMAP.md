@@ -31,7 +31,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Download Common Voice Punjabi and build deduplicated HuggingFace Dataset with verified train/val/test splits
+- [x] 01-01-PLAN.md — Download Common Voice Punjabi and build deduplicated HuggingFace Dataset with verified train/val/test splits
 - [ ] 01-02-PLAN.md — Build Gurmukhi-safe text normalization function and jiwer WER/CER harness with normalization validation tests (TDD)
 - [ ] 01-03-PLAN.md — Run baseline evaluation: stock whisper-small WER/CER on test set and Sarvam API script verification
 
@@ -87,7 +87,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data, Evaluation Harness, and Baseline | 0/3 | Not started | - |
+| 1. Data, Evaluation Harness, and Baseline | 2/3 | In Progress|  |
 | 2. Fine-Tuning Pipeline | 0/3 | Not started | - |
 | 3. Model Export and Quality Gate | 0/2 | Not started | - |
 | 4. Streaming Server, Client, and Latency | 0/3 | Not started | - |

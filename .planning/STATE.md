@@ -10,30 +10,31 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 1 of 4 (Data, Evaluation Harness, and Baseline)
-Plan: 0 of 3 in current phase
-Status: Ready to plan
-Last activity: 2026-02-25 — Roadmap created, traceability updated
+Plan: 2 of 3 in current phase
+Status: In progress
+Last activity: 2026-02-25 — Completed Plan 02: Gurmukhi-safe WER/CER normalization harness (eval/harness.py, 11/11 tests pass)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [██░░░░░░░░] 17%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0 hours
+- Total plans completed: 2
+- Average duration: 2.5 min
+- Total execution time: 0.05 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| Phase 1 | 1/3 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: -
+- Last 5 plans: 2 min (01-01)
 - Trend: -
 
 *Updated after each plan completion*
+| Phase 01-data-evaluation-harness-and-baseline P01 | 2 | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -45,10 +46,15 @@ Recent decisions affecting current work:
 - Roadmap: Phase 1 must establish evaluation harness (Gurmukhi-safe WER, sentence overlap check, Sarvam script verification) before any GPU training runs — prevents silent metric failures
 - Roadmap: STREAM-01 (WebSocket scaffold with stock model) assigned to Phase 2 to parallelize server architecture development with fine-tuning
 - Roadmap: EXPORT-03 (quality gate) is an explicit checkpoint between Phase 3 and Phase 4; streaming integration is blocked until fine-tuned model beats Sarvam WER
+- Plan 01-01: Used fsicoli/common_voice_17_0 HF mirror (not mozilla/common_voice_17_0); requires trust_remote_code=True but avoids gated access
+- Plan 01-01: 5% sentence overlap threshold chosen for test deduplication — protects WER validity while tolerating minor CV annotation duplicates
+- Plan 01-01: torchaudio excluded from base requirements; datasets.Audio(sampling_rate=16000) handles 16kHz cast natively
+- [Phase 01-data-evaluation-harness-and-baseline]: Plan 01-01: Used fsicoli/common_voice_17_0 HF mirror with trust_remote_code=True to avoid gated access
+- [Phase 01-data-evaluation-harness-and-baseline]: Plan 01-01: 5% overlap threshold for test deduplication; torchaudio excluded from base requirements
 
 ### Pending Todos
 
-None yet.
+None.
 
 ### Blockers/Concerns
 
@@ -59,5 +65,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Roadmap created and files written; ready to plan Phase 1
+Stopped at: Completed 01-01-PLAN.md — project scaffold and download_cv.py done; ready for Plan 02 (evaluation harness)
 Resume file: None
