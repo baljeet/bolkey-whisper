@@ -44,12 +44,12 @@ Plans:
   2. Fine-tuning completes with EarlyStoppingCallback active and training/eval loss curves show no overfitting (eval loss does not climb after early stopping)
   3. Fine-tuned model WER on the held-out Punjabi test set is lower than the Phase 1 baseline WER for stock whisper-small
   4. User can start the WebSocket server scaffold against the stock whisper-small model and receive a transcript response (streaming architecture proven independent of fine-tuned model)
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: Set up reproducible Colab/Kaggle fine-tuning environment with pinned requirements and correct pa language token configuration
-- [ ] 02-02: Implement LoRA fine-tuning with frozen encoder, Seq2SeqTrainer, WhisperProcessor, DataCollator, and EarlyStoppingCallback
-- [ ] 02-03: Scaffold WebSocket server with stock whisper-small (VAD, ThreadPoolExecutor, AudioBuffer) to develop streaming architecture in parallel
+- [ ] 02-01-PLAN.md — Create training environment: pinned training-requirements.txt and preprocess_features.py one-shot log-mel feature cache (Wave 1, parallel with 02-03)
+- [ ] 02-02-PLAN.md — Implement LoRA fine-tuning script: finetune_whisper.py with Seq2SeqTrainer, EarlyStoppingCallback, encoder+decoder attention LoRA (Wave 2, depends on 02-01)
+- [ ] 02-03-PLAN.md — Scaffold WebSocket server: ws_server.py with Silero VAD + asyncio.to_thread() + test_client.py (Wave 1, parallel with 02-01)
 
 ### Phase 3: Model Export and Quality Gate
 **Goal**: Fine-tuned model is exported to CTranslate2 format and demonstrably beats Sarvam WER on identical audio with identical normalization — gating entry to streaming integration
