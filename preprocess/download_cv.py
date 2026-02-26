@@ -202,9 +202,9 @@ def main():
         print("Overlap within threshold — no filtering needed.")
         print(f"Post-dedup test size: {len(dataset['test'])} examples")
 
-    # Visual confirmation of Gurmukhi script
+    # Visual confirmation of Gurmukhi script (access text column only — avoids audio decode)
     if len(dataset["test"]) > 0:
-        sample = dataset["test"][0]["sentence"]
+        sample = dataset["test"]["sentence"][0]
         print(f"Sample sentence from test: {sample}")
 
     # Save to disk — all downstream scripts use load_from_disk on this path
