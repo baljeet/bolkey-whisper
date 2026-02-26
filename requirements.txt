@@ -6,5 +6,6 @@ faster-whisper==1.2.1
 jiwer==4.0.0
 httpx>=0.28.0
 soundfile>=0.12.0
-torchcodec>=0.3.0
+# Note: do NOT install torchcodec — it requires torch (~2GB).
+# datasets 4.5 falls back to soundfile when torchcodec is absent.
 pytest>=8.0.0
