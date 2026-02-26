@@ -11,11 +11,12 @@ Usage:
 Output:
     WER and CER printed to stdout. Record these numbers as the Phase 1 baseline.
 """
+import io
 import os
 import sys
-import soundfile as sf
 import tempfile
 import numpy as np
+import soundfile as sf
 from datasets import load_from_disk, Audio
 from faster_whisper import WhisperModel
 from eval.harness import compute_wer_cer
@@ -69,7 +70,8 @@ def run_baseline(limit: int = None) -> dict:
 
     print(f"Loading dataset from {DATASET_PATH}...")
     dataset = load_from_disk(DATASET_PATH)
-    test_set = dataset["test"]
+    # decode=False avoids torchcodec — returns raw bytes/path dicts, loaded manually below
+    test_set = dataset["test"].cast_column("audio", Audio(sampling_rate=16000, decode=False))
 
     if limit:
         test_set = test_set.select(range(min(limit, len(test_set))))
@@ -83,8 +85,12 @@ def run_baseline(limit: int = None) -> dict:
     hypotheses = []
 
     for i, example in enumerate(test_set):
-        audio_array = example["audio"]["array"]
-        sample_rate = example["audio"]["sampling_rate"]
+        # decode=False gives {"path": str|None, "bytes": bytes|None} — load manually
+        audio_info = example["audio"]
+        if audio_info.get("bytes"):
+            audio_array, sample_rate = sf.read(io.BytesIO(audio_info["bytes"]), dtype="float32")
+        else:
+            audio_array, sample_rate = sf.read(audio_info["path"], dtype="float32")
         reference = example["sentence"]
 
         hypothesis = transcribe_audio_array(model, audio_array, sample_rate)
