@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 2 of 4 (Fine-Tuning Pipeline) — IN PROGRESS
-Plan: 3 of N in Phase 2 — PAUSED at checkpoint (human-verify)
-Status: Tasks 1 and 2 of Plan 02-03 complete; awaiting human checkpoint verification
-Last activity: 2026-02-26 — Plan 02-03 Task 1+2 complete (WebSocket server scaffold: ws_server.py, test_client.py, server-requirements.txt); paused at checkpoint:human-verify
+Plan: 1 of N in Phase 2 — COMPLETE (02-01 training env setup done)
+Status: Plan 02-01 complete; train/ package with training-requirements.txt and preprocess_features.py created; Plan 02-03 previously paused at checkpoint:human-verify
+Last activity: 2026-02-26 — Plan 02-01 complete (train/__init__.py, train/training-requirements.txt, train/preprocess_features.py)
 
-Progress: [███░░░░░░░] 25%
+Progress: [███░░░░░░░] 30%
 
 ## Performance Metrics
 
@@ -28,15 +28,17 @@ Progress: [███░░░░░░░] 25%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | Phase 1 | 3/3 | 9 min | 3 min |
+| Phase 2 | 1/N | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 2 min (01-01), 3 min (01-02), 4 min (01-03)
-- Trend: -
+- Last 5 plans: 2 min (01-01), 3 min (01-02), 4 min (01-03), 2 min (02-01)
+- Trend: stable
 
 *Updated after each plan completion*
 | Phase 01-data-evaluation-harness-and-baseline P01 | 2 | 2 tasks | 7 files |
 | Phase 01-data-evaluation-harness-and-baseline P02 | 3 | 1 task | 3 files |
 | Phase 01-data-evaluation-harness-and-baseline P03 | 4 | 2 tasks | 2 files |
+| Phase 02-fine-tuning-pipeline P01 | 2 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -58,6 +60,9 @@ Recent decisions affecting current work:
 - [Phase 01-data-evaluation-harness-and-baseline]: Plan 01-03: Use language=pa (ISO 639-1) for faster-whisper — whisper-small misdetects Punjabi as Urdu ~99% without explicit language code
 - [Phase 01-data-evaluation-harness-and-baseline]: Plan 01-03: Write audio to temp WAV before faster-whisper transcription — cross-version safe pattern vs direct numpy array passing
 - [Phase 01-data-evaluation-harness-and-baseline]: Plan 01-03: Sarvam uses api-subscription-key header not Authorization Bearer; language_code=pa-IN, model=saarika:v2.5
+- [Phase 02-fine-tuning-pipeline]: Plan 02-01: LANGUAGE="Panjabi" (not "Punjabi") in WhisperProcessor — Whisper's internal name maps to <|pa|> decoder token
+- [Phase 02-fine-tuning-pipeline]: Plan 02-01: Deferred heavy imports (transformers, datasets) inside main() — module importable without training deps in dev env
+- [Phase 02-fine-tuning-pipeline]: Plan 02-01: training-requirements.txt separate from requirements.txt — GPU/Colab training env vs CPU/local eval env
 
 ### Pending Todos
 
@@ -72,5 +77,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: 02-03-PLAN.md — Tasks 1 and 2 committed (ed0a995, 9d4b780); paused at checkpoint:human-verify (server startup verification)
+Stopped at: Completed 02-01-PLAN.md — train/ package with training-requirements.txt, preprocess_features.py; 02-01-SUMMARY.md created
 Resume file: None

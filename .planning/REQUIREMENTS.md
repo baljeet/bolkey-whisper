@@ -16,7 +16,7 @@ Requirements for milestone v1.0 — End-to-End Streaming Prototype.
 
 ### Fine-Tuning (TUNE)
 
-- [ ] **TUNE-01**: User can set up a reproducible fine-tuning environment on Colab/Kaggle (pinned requirements, preprocessing scripts, Punjabi language token configuration)
+- [x] **TUNE-01**: User can set up a reproducible fine-tuning environment on Colab/Kaggle (pinned requirements, preprocessing scripts, Punjabi language token configuration)
 - [ ] **TUNE-02**: User can fine-tune whisper-small on Punjabi data using LoRA/PEFT with frozen encoder and correct `<|pa|>` decoder token
 - [ ] **TUNE-03**: Fine-tuning runs with EarlyStoppingCallback and a held-out evaluation set to prevent overfitting on small dataset
 
@@ -61,7 +61,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EVAL-02 | Phase 1 | Complete |
 | EVAL-03 | Phase 1 | Complete |
 | EVAL-04 | Phase 1 | Complete |
-| TUNE-01 | Phase 2 | Pending |
+| TUNE-01 | Phase 2 | Complete |
 | TUNE-02 | Phase 2 | Pending |
 | TUNE-03 | Phase 2 | Pending |
 | STREAM-01 | Phase 2 | Pending |

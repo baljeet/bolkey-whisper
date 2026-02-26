@@ -88,6 +88,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Data, Evaluation Harness, and Baseline | 3/3 | Complete   | 2026-02-25 |
-| 2. Fine-Tuning Pipeline | 0/3 | Not started | - |
+| 2. Fine-Tuning Pipeline | 1/3 | In Progress|  |
 | 3. Model Export and Quality Gate | 0/2 | Not started | - |
 | 4. Streaming Server, Client, and Latency | 0/3 | Not started | - |
