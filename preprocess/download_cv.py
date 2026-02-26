@@ -11,16 +11,32 @@ import sys
 from pathlib import Path
 from datasets import load_dataset, Dataset, DatasetDict, Audio
 
-MOZILLA_HF_DATASET = "mozilla-foundation/common_voice_17_0"
 MOZILLA_LANG = "pa"
 LOCAL_CV_DIR = "data/cv_pa_raw"
 OUTPUT_DIR = "data/cv_pa_prepared"
 OVERLAP_THRESHOLD_PCT = 5.0
 
+# Ordered list to try; 17.0 is empty on HF since Mozilla moved to MDC Oct 2025,
+# but 16.1 and earlier may still have Parquet data served from HF.
+MOZILLA_HF_CANDIDATES = [
+    "mozilla-foundation/common_voice_17_0",
+    "mozilla-foundation/common_voice_16_1",
+    "mozilla-foundation/common_voice_11_0",
+]
+
 
 def load_mozilla_hf(hf_token):
-    """Load Common Voice 17.0 Punjabi from HF Hub. Requires accepted dataset terms."""
-    return load_dataset(MOZILLA_HF_DATASET, MOZILLA_LANG, token=hf_token)
+    """Try each Common Voice version on HF until one works. Returns (dataset, version_used)."""
+    last_error = None
+    for repo in MOZILLA_HF_CANDIDATES:
+        try:
+            print(f"  Trying {repo}...")
+            ds = load_dataset(repo, MOZILLA_LANG, token=hf_token)
+            return ds, repo
+        except Exception as e:
+            print(f"    Unavailable: {e.__class__.__name__}: {str(e)[:80]}")
+            last_error = e
+    raise last_error
 
 
 def load_local_mozilla(local_dir=LOCAL_CV_DIR):
@@ -77,13 +93,13 @@ def main():
     hf_token = os.environ.get("HF_TOKEN")
     dataset = None
 
-    # 1. Try HuggingFace Hub (gated Parquet — empty as of Oct 2025, kept for future)
-    print(f"Trying {MOZILLA_HF_DATASET} [{MOZILLA_LANG}] on HF Hub...")
+    # 1. Try HuggingFace Hub — multiple CV versions in order
+    print(f"Trying Common Voice on HF Hub [{MOZILLA_LANG}]...")
     try:
-        dataset = load_mozilla_hf(hf_token)
-        print("  Loaded from HF Hub.")
+        dataset, version_used = load_mozilla_hf(hf_token)
+        print(f"  Loaded from {version_used}")
     except Exception as e:
-        print(f"  Unavailable: {e.__class__.__name__}: {str(e)[:100]}")
+        print(f"  All HF versions failed.")
 
     # 2. Try local Mozilla Data Collective download
     if dataset is None:
@@ -100,7 +116,8 @@ def main():
         print()
         print("No data source available. Download the Punjabi corpus first:")
         print()
-        print("  1. Create a free account at https://commonvoice.mozilla.org/en/datasets")
+        print("  1. Go to https://datacollective.mozillafoundation.org/datasets")
+        print("     (Mozilla moved all downloads here Oct 2025; commonvoice.mozilla.org/datasets is 404)")
         print("  2. Download: Common Voice 17.0 → Punjabi (pa) → Download")
         print("  3. Extract the archive so these paths exist:")
         print(f"       {LOCAL_CV_DIR}/clips/    ← MP3 audio files")
