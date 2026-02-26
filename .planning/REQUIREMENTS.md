@@ -28,7 +28,7 @@ Requirements for milestone v1.0 — End-to-End Streaming Prototype.
 
 ### Streaming (STREAM)
 
-- [ ] **STREAM-01**: User can scaffold the WebSocket server with stock whisper-small to develop streaming architecture in parallel with fine-tuning
+- [x] **STREAM-01**: User can scaffold the WebSocket server with stock whisper-small to develop streaming architecture in parallel with fine-tuning
 - [ ] **STREAM-02**: User can run a faster-whisper WebSocket server with Silero VAD gating, LocalAgreement-2 partial transcript policy, and async ThreadPoolExecutor for inference
 - [ ] **STREAM-03**: User can stream mic audio from a Python test client to the WebSocket server and receive Punjabi transcripts in real time
 - [ ] **STREAM-04**: User can measure TTFP and time-to-final at P50/P95 across multiple utterances and validate the <2s TTFP target
@@ -64,7 +64,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TUNE-01 | Phase 2 | Complete |
 | TUNE-02 | Phase 2 | Pending |
 | TUNE-03 | Phase 2 | Pending |
-| STREAM-01 | Phase 2 | Pending |
+| STREAM-01 | Phase 2 | Complete |
 | EXPORT-01 | Phase 3 | Pending |
 | EXPORT-02 | Phase 3 | Pending |
 | EXPORT-03 | Phase 3 | Pending |
