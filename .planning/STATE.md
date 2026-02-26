@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 2 of 4 (Fine-Tuning Pipeline) — IN PROGRESS
-Plan: 3 of N in Phase 2 — COMPLETE (02-03 WebSocket server scaffold done)
-Status: Plans 02-01 and 02-03 complete; server/ package with ws_server.py, test_client.py, server-requirements.txt created and user-verified; STREAM-01 satisfied
-Last activity: 2026-02-26 — Plan 02-03 complete (server/__init__.py, server/server-requirements.txt, server/ws_server.py, server/test_client.py); server verified running at ws://localhost:8765
+Plan: 3 of 3 in Phase 2 — COMPLETE (02-02 LoRA fine-tuning script done; all Phase 2 plans now complete)
+Status: Plans 02-01, 02-02, and 02-03 complete; train/finetune_whisper.py LoRA script, train/preprocess_features.py, and server/ WebSocket scaffold all done
+Last activity: 2026-02-26 — Plan 02-02 complete (train/finetune_whisper.py); LoRA fine-tuning script with EarlyStoppingCallback, gradient-checkpointing guards, and PEFT correctness requirements
 
-Progress: [████░░░░░░] 40%
+Progress: [█████░░░░░] 50%
 
 ## Performance Metrics
 
@@ -28,10 +28,10 @@ Progress: [████░░░░░░] 40%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | Phase 1 | 3/3 | 9 min | 3 min |
-| Phase 2 | 2/N | 17 min | 8.5 min |
+| Phase 2 | 3/3 | 20 min | 6.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 2 min (01-01), 3 min (01-02), 4 min (01-03), 2 min (02-01), 15 min (02-03)
+- Last 5 plans: 3 min (01-02), 4 min (01-03), 2 min (02-01), 15 min (02-03), 3 min (02-02)
 - Trend: stable
 
 *Updated after each plan completion*
@@ -40,6 +40,7 @@ Progress: [████░░░░░░] 40%
 | Phase 01-data-evaluation-harness-and-baseline P03 | 4 | 2 tasks | 2 files |
 | Phase 02-fine-tuning-pipeline P01 | 2 | 2 tasks | 3 files |
 | Phase 02-fine-tuning-pipeline P03 | 15 | 3 tasks | 4 files |
+| Phase 02-fine-tuning-pipeline P02 | 3 | 1 task | 1 file |
 
 ## Accumulated Context
 
@@ -68,6 +69,9 @@ Recent decisions affecting current work:
 - [Phase 02-fine-tuning-pipeline]: Plan 02-03: CHUNK_SAMPLES=512 exactly — Silero VAD requires exactly 512 samples at 16kHz; mismatches silently degrade VAD
 - [Phase 02-fine-tuning-pipeline]: Plan 02-03: server/server-requirements.txt separate from requirements.txt — server deps (torch, silero-vad) are heavy; training env stays independent
 - [Phase 02-fine-tuning-pipeline]: Plan 02-03: asyncio.to_thread() for transcribe_sync — blocks ~1-5s on CPU; required to avoid stalling WebSocket event loop
+- [Phase 02-fine-tuning-pipeline]: Plan 02-02: DataCollatorSpeechSeq2SeqWithPadding defined inside main() — class references torch.Tensor; moves with deferred imports to enable local importability
+- [Phase 02-fine-tuning-pipeline]: Plan 02-02: forced_decoder_ids set on BOTH model.config AND model.generation_config — they are separate objects in Transformers 4.36+; only setting one causes generation mismatch at eval
+- [Phase 02-fine-tuning-pipeline]: Plan 02-02: PEFT init order is mandatory — use_cache=False then enable_input_require_grads() then get_peft_model() — wrong order causes gradient_checkpointing RuntimeError
 
 ### Pending Todos
 
@@ -82,5 +86,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 02-03-PLAN.md — server/ package with ws_server.py, test_client.py, server-requirements.txt; user verified server starts; 02-03-SUMMARY.md created
+Stopped at: Completed 02-02-PLAN.md — train/finetune_whisper.py LoRA fine-tuning script; 02-02-SUMMARY.md created; all Phase 2 plans now complete
 Resume file: None
