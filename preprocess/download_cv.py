@@ -1,70 +1,125 @@
 #!/usr/bin/env python3
 """Download Punjabi speech data, verify deduplication, save to disk.
 
-Dataset priority:
-  1. mozilla-foundation/common_voice_17_0  (Parquet, gated — requires HF_TOKEN + accepted terms)
-  2. google/fleurs pa_in                   (Parquet, open access, automatic fallback)
+Dataset load order:
+  1. mozilla-foundation/common_voice_17_0 on HF Hub (Parquet, gated — HF_TOKEN + accepted terms)
+  2. data/cv_pa_raw/ local Mozilla Data Collective download (TSV + MP3 clips)
 """
+import csv
 import os
 import sys
-from datasets import load_dataset, Audio
+from pathlib import Path
+from datasets import load_dataset, Dataset, DatasetDict, Audio
 
-MOZILLA_DATASET = "mozilla-foundation/common_voice_17_0"
+MOZILLA_HF_DATASET = "mozilla-foundation/common_voice_17_0"
 MOZILLA_LANG = "pa"
-FLEURS_DATASET = "google/fleurs"
-FLEURS_LANG = "pa_in"
+LOCAL_CV_DIR = "data/cv_pa_raw"
 OUTPUT_DIR = "data/cv_pa_prepared"
 OVERLAP_THRESHOLD_PCT = 5.0
 
 
-def load_mozilla(hf_token):
-    """Attempt to load Common Voice 17.0 Punjabi. Returns (dataset, sentence_col) or raises."""
-    dataset = load_dataset(MOZILLA_DATASET, MOZILLA_LANG, token=hf_token)
-    return dataset, "sentence"
+def load_mozilla_hf(hf_token):
+    """Load Common Voice 17.0 Punjabi from HF Hub. Requires accepted dataset terms."""
+    return load_dataset(MOZILLA_HF_DATASET, MOZILLA_LANG, token=hf_token)
 
 
-def load_fleurs():
-    """Load FLEURS Punjabi (open access, no token needed). Returns (dataset, sentence_col)."""
-    print(f"Loading {FLEURS_DATASET} [{FLEURS_LANG}]...")
-    dataset = load_dataset(FLEURS_DATASET, FLEURS_LANG)
-    # FLEURS uses 'transcription' column; rename to 'sentence' for downstream consistency
-    dataset = dataset.rename_column("transcription", "sentence")
-    return dataset, "sentence"
+def load_local_mozilla(local_dir=LOCAL_CV_DIR):
+    """Load Common Voice from a manually downloaded Mozilla Data Collective archive.
+
+    Expected structure:
+      {local_dir}/
+        clips/        (MP3 audio files named as in the TSV 'path' column)
+        train.tsv     (tab-separated: client_id, path, sentence, ...)
+        test.tsv
+        dev.tsv       (optional validation split)
+
+    Requires ffmpeg on PATH to decode MP3 files.
+    """
+    data_dir = Path(local_dir)
+    clips_dir = data_dir / "clips"
+
+    if not data_dir.exists():
+        raise FileNotFoundError(f"{local_dir} directory not found")
+    if not clips_dir.exists():
+        raise FileNotFoundError(f"{local_dir}/clips/ directory not found")
+
+    split_files = [("train", "train.tsv"), ("test", "test.tsv"), ("validation", "dev.tsv")]
+    split_datasets = {}
+
+    for split_name, tsv_name in split_files:
+        tsv_path = data_dir / tsv_name
+        if not tsv_path.exists():
+            continue
+        audio_paths, sentences = [], []
+        with open(tsv_path, newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f, delimiter="\t")
+            for row in reader:
+                clip_path = clips_dir / row["path"]
+                if clip_path.exists():
+                    audio_paths.append(str(clip_path))
+                    sentences.append(row["sentence"])
+        if not audio_paths:
+            continue
+        ds = Dataset.from_dict({"audio": audio_paths, "sentence": sentences})
+        ds = ds.cast_column("audio", Audio(sampling_rate=16000))
+        split_datasets[split_name] = ds
+        print(f"  {split_name}: {len(ds)} examples loaded")
+
+    if not split_datasets:
+        raise ValueError(f"No valid TSV splits found in {local_dir}")
+    if "test" not in split_datasets:
+        raise ValueError(f"test.tsv is required but not found in {local_dir}")
+
+    return DatasetDict(split_datasets)
 
 
 def main():
     hf_token = os.environ.get("HF_TOKEN")
-
-    # Primary: Common Voice 17.0 (requires HF account + accepted terms at huggingface.co)
     dataset = None
-    print(f"Trying {MOZILLA_DATASET} [{MOZILLA_LANG}]...")
+
+    # 1. Try HuggingFace Hub (gated Parquet — empty as of Oct 2025, kept for future)
+    print(f"Trying {MOZILLA_HF_DATASET} [{MOZILLA_LANG}] on HF Hub...")
     try:
-        dataset, sentence_col = load_mozilla(hf_token)
-        print(f"  Loaded from Common Voice 17.0")
+        dataset = load_mozilla_hf(hf_token)
+        print("  Loaded from HF Hub.")
     except Exception as e:
-        print(f"  Unavailable ({e.__class__.__name__}: {str(e)[:120]})")
-        print(f"  Falling back to FLEURS ({FLEURS_DATASET} {FLEURS_LANG})...")
+        print(f"  Unavailable: {e.__class__.__name__}: {str(e)[:100]}")
+
+    # 2. Try local Mozilla Data Collective download
+    if dataset is None:
+        print(f"Trying local archive at {LOCAL_CV_DIR}/...")
         try:
-            dataset, sentence_col = load_fleurs()
-            print(f"  Loaded from FLEURS")
-        except Exception as e2:
-            print(f"ERROR: Both dataset sources failed.")
-            print(f"  FLEURS error: {e2}")
-            print()
-            print("Manual fallback — download from Mozilla Data Collective:")
-            print("  1. https://commonvoice.mozilla.org/en/datasets → Common Voice 17.0 pa")
-            print("  2. Extract to data/cv_pa_raw/")
-            print("  3. Set HF_TOKEN and re-run, or contact maintainer.")
-            sys.exit(1)
+            dataset = load_local_mozilla(LOCAL_CV_DIR)
+            print("  Loaded from local files.")
+        except FileNotFoundError as e:
+            print(f"  Not found: {e}")
+        except Exception as e:
+            print(f"  Failed to load local files: {e}")
+
+    if dataset is None:
+        print()
+        print("No data source available. Download the Punjabi corpus first:")
+        print()
+        print("  1. Create a free account at https://commonvoice.mozilla.org/en/datasets")
+        print("  2. Download: Common Voice 17.0 → Punjabi (pa) → Download")
+        print("  3. Extract the archive so these paths exist:")
+        print(f"       {LOCAL_CV_DIR}/clips/    ← MP3 audio files")
+        print(f"       {LOCAL_CV_DIR}/train.tsv")
+        print(f"       {LOCAL_CV_DIR}/test.tsv")
+        print("  4. Install ffmpeg (needed to decode MP3):")
+        print("       brew install ffmpeg        # macOS")
+        print("       sudo apt install ffmpeg    # Ubuntu/Debian")
+        print("  5. Re-run: python preprocess/download_cv.py")
+        sys.exit(1)
 
     # Cast audio to 16kHz for Whisper compatibility
     dataset = dataset.cast_column("audio", Audio(sampling_rate=16000))
-    print(f"Splits loaded: {list(dataset.keys())}")
+    print(f"Splits: {list(dataset.keys())}")
     print(f"Train size: {len(dataset['train'])}, Test size: {len(dataset['test'])}")
 
     # Sentence deduplication check
-    train_sentences = set(dataset["train"][sentence_col])
-    test_sentences  = set(dataset["test"][sentence_col])
+    train_sentences = set(dataset["train"]["sentence"])
+    test_sentences  = set(dataset["test"]["sentence"])
     overlap         = train_sentences & test_sentences
     overlap_pct     = len(overlap) / len(test_sentences) * 100 if test_sentences else 0.0
 
@@ -73,21 +128,21 @@ def main():
     if overlap_pct > OVERLAP_THRESHOLD_PCT:
         print(f"Overlap exceeds {OVERLAP_THRESHOLD_PCT}% — filtering test set...")
         dataset["test"] = dataset["test"].filter(
-            lambda ex: ex[sentence_col] not in train_sentences
+            lambda ex: ex["sentence"] not in train_sentences
         )
         print(f"Post-dedup test size: {len(dataset['test'])} examples")
-        overlap_after = set(dataset["test"][sentence_col]) & train_sentences
+        overlap_after = set(dataset["test"]["sentence"]) & train_sentences
         print(f"Post-dedup overlap: {len(overlap_after)} (must be 0 or < 5%)")
     else:
-        print(f"Overlap within threshold — no filtering needed.")
+        print("Overlap within threshold — no filtering needed.")
         print(f"Post-dedup test size: {len(dataset['test'])} examples")
 
     # Visual confirmation of Gurmukhi script
     if len(dataset["test"]) > 0:
-        sample = dataset["test"][0][sentence_col]
+        sample = dataset["test"][0]["sentence"]
         print(f"Sample sentence from test: {sample}")
 
-    # Save to disk (all downstream scripts use load_from_disk on this path)
+    # Save to disk — all downstream scripts use load_from_disk on this path
     dataset.save_to_disk(OUTPUT_DIR)
     print(f"Dataset saved to {OUTPUT_DIR}")
 
