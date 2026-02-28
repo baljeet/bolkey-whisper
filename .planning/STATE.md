@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 3 of 4 (Model Export and Quality Gate) — IN PROGRESS
-Plan: 1 of 3 in Phase 3 — COMPLETE (03-01 scripts/merge_and_export.py done)
-Status: Phase 2 complete (all 3 plans); Phase 3 Plan 01 complete — LoRA merge + CT2 conversion script ready
-Last activity: 2026-02-28 — Plan 03-01 complete (scripts/merge_and_export.py); LoRA merge, CTranslate2 int8 conversion, faster-whisper load validation
+Plan: 2 of 2 in Phase 3 — COMPLETE (03-02 eval/benchmark_wer.py done; quality gate FAIL)
+Status: Phase 3 Plans 01 and 02 complete; quality gate FAIL — fine-tuned WER=0.800 vs Sarvam WER=0.124 (gap=+0.676); Phase 4 BLOCKED until quality gate passes after next Kaggle training run
+Last activity: 2026-02-28 — Plan 03-02 complete (eval/benchmark_wer.py); three-way benchmark run (n=20); quality gate FAIL
 
-Progress: [██████░░░░] 58%
+Progress: [███████░░░] 67%
 
 ## Performance Metrics
 
@@ -42,6 +42,7 @@ Progress: [██████░░░░] 58%
 | Phase 02-fine-tuning-pipeline P03 | 15 | 3 tasks | 4 files |
 | Phase 02-fine-tuning-pipeline P02 | 3 | 1 task | 1 file |
 | Phase 03-model-export-and-quality-gate P01 | 5 | 1 task | 4 files |
+| Phase 03-model-export-and-quality-gate P02 | 30 | 2 tasks | 1 file |
 
 ## Accumulated Context
 
@@ -76,6 +77,9 @@ Recent decisions affecting current work:
 - [Phase 03-model-export-and-quality-gate]: Plan 03-01: ct2-transformers-converter cannot read PEFT adapter format — LoRA merge into standard HF checkpoint mandatory before CT2 conversion
 - [Phase 03-model-export-and-quality-gate]: Plan 03-01: --skip-validation flag added so merge+convert can run on Kaggle (without cv_pa_prepared dataset); validation done locally
 - [Phase 03-model-export-and-quality-gate]: Plan 03-01: int8 quantization in CT2 conversion matches compute_type='int8' in server/ws_server.py for consistency
+- [Phase 03-model-export-and-quality-gate]: Plan 03-02: Quality gate defined as fine_tuned_WER < sarvam_WER (relative, not absolute threshold) — correct methodology; verified benchmark n=20
+- [Phase 03-model-export-and-quality-gate]: Plan 03-02: QUALITY GATE FAIL — fine-tuned WER=0.800, Sarvam WER=0.124 (gap=+0.676); stock baseline WER=1.000 — training improved model but not enough to beat Sarvam
+- [Phase 03-model-export-and-quality-gate]: Plan 03-02: Fine-tuned CER=0.300 vs Sarvam CER=0.030 — character-level improvement is significant (1.000→0.300); model is learning Gurmukhi; path forward is more training steps on Kaggle
 
 ### Pending Todos
 
@@ -83,12 +87,13 @@ None.
 
 ### Blockers/Concerns
 
-- [Phase 3]: Sarvam may return Latin transliteration for pa-IN requests — user must run SARVAM_API_KEY=key python eval/sarvam_verify.py --from-dataset to confirm before Phase 3 WER methodology is finalized
+- [Phase 4 — BLOCKED]: Quality gate FAIL — fine-tuned WER=0.800, Sarvam WER=0.124 (gap=+0.676); Phase 4 streaming integration is blocked until fine-tuned WER < Sarvam WER; requires new Kaggle training run with more steps
+- [Phase 3 — resolved]: Sarvam returned valid Gurmukhi output for pa-IN — saarika:v2.5 model working correctly; Gurmukhi pre-check in benchmark_wer.py passed
 - [Phase 2]: Common Voice Punjabi data volume uncertain (may be under 50 hours) — check actual size before finalizing LoRA hyperparameters
-- [Phase 3]: No public Punjabi WER benchmark for Sarvam exists — quality gate outcome is unknown; risk that whisper-small cannot beat Sarvam
+- [Phase 3 — confirmed]: No public Punjabi WER benchmark for Sarvam existed — now measured at WER=0.124, CER=0.030 on n=20 Common Voice Punjabi examples; the risk materialised: whisper-small in current training state cannot beat Sarvam
 
 ## Session Continuity
 
 Last session: 2026-02-28
-Stopped at: Completed 03-01-PLAN.md — scripts/merge_and_export.py LoRA merge + CT2 conversion script; 03-01-SUMMARY.md created
+Stopped at: Completed 03-02-PLAN.md — eval/benchmark_wer.py three-way benchmark; quality gate FAIL (fine-tuned WER=0.800 vs Sarvam WER=0.124); 03-02-SUMMARY.md created; Phase 4 BLOCKED
 Resume file: None
