@@ -59,11 +59,11 @@ Plans:
   1. User can run a single conversion command and produce a valid CTranslate2 model directory that faster-whisper can load
   2. User can run benchmark_wer.py and receive a three-way comparison table (baseline vs fine-tuned vs Sarvam) on the same WAV files with the same normalization pipeline
   3. Fine-tuned model WER is lower than Sarvam WER on the Punjabi test set (quality gate passes, enabling Phase 4)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: Convert fine-tuned HuggingFace checkpoint to CTranslate2 format and validate faster-whisper can load the model
-- [ ] 03-02: Run Sarvam REST API evaluation on full test set and produce three-way WER/CER comparison table; confirm quality gate passes
+- [ ] 03-01-PLAN.md — Merge LoRA adapters into HF checkpoint, convert to CTranslate2 int8 format, and validate faster-whisper load (Wave 1)
+- [ ] 03-02-PLAN.md — Implement three-way WER/CER benchmark script and run quality gate comparison against Sarvam (Wave 2, depends on 03-01)
 
 ### Phase 4: Streaming Server, Client, and Latency Validation
 **Goal**: Users can stream real mic audio to the fine-tuned model over WebSocket and receive Punjabi transcripts with TTFP under 2 seconds
