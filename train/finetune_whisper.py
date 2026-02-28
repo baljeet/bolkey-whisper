@@ -123,9 +123,8 @@ def main():
     # 5. Set language tokens in BOTH model.config AND model.generation_config
     # They are separate objects; setting only one causes generation mismatches
     # ------------------------------------------------------------------
+    # Set generation params ONLY on generation_config (not model.config — deprecated in Transformers 4.41+)
     forced_ids = processor.tokenizer.get_decoder_prompt_ids(language=LANGUAGE, task=TASK)
-    model.config.forced_decoder_ids = forced_ids
-    model.config.suppress_tokens = []
     model.generation_config.forced_decoder_ids = forced_ids
     model.generation_config.suppress_tokens = []
 
