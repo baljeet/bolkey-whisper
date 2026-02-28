@@ -5,6 +5,11 @@ data/cv_pa_prepared/
 *.mp3
 *.wav
 
+# Model checkpoints and binary artifacts — large, never commit
+whisper-small-pa-lora/
+whisper-small-pa-merged/
+whisper-small-pa-ct2/
+
 # Python
 __pycache__/
 *.pyc

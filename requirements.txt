@@ -9,3 +9,4 @@ soundfile>=0.12.0
 # Note: do NOT install torchcodec — it requires torch (~2GB).
 # datasets 4.5 falls back to soundfile when torchcodec is absent.
 pytest>=8.0.0
+ctranslate2
