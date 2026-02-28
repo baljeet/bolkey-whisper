@@ -22,7 +22,7 @@ Requirements for milestone v1.0 — End-to-End Streaming Prototype.
 
 ### Export & Quality Gate (EXPORT)
 
-- [ ] **EXPORT-01**: User can convert a fine-tuned HF checkpoint to CTranslate2 format via `ct2-transformers-converter`
+- [x] **EXPORT-01**: User can convert a fine-tuned HF checkpoint to CTranslate2 format via `ct2-transformers-converter`
 - [ ] **EXPORT-02**: User can run a three-way WER/CER comparison (whisper-small baseline vs fine-tuned model vs Sarvam REST) on identical audio with identical normalization
 - [ ] **EXPORT-03**: Fine-tuned model must achieve lower WER than Sarvam to pass the quality gate and proceed to streaming integration
 
@@ -65,7 +65,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TUNE-02 | Phase 2 | Complete |
 | TUNE-03 | Phase 2 | Complete |
 | STREAM-01 | Phase 2 | Complete |
-| EXPORT-01 | Phase 3 | Pending |
+| EXPORT-01 | Phase 3 | Complete |
 | EXPORT-02 | Phase 3 | Pending |
 | EXPORT-03 | Phase 3 | Pending |
 | STREAM-02 | Phase 4 | Pending |

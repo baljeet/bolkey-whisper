@@ -9,12 +9,12 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 
 ## Current Position
 
-Phase: 2 of 4 (Fine-Tuning Pipeline) — IN PROGRESS
-Plan: 3 of 3 in Phase 2 — COMPLETE (02-02 LoRA fine-tuning script done; all Phase 2 plans now complete)
-Status: Plans 02-01, 02-02, and 02-03 complete; train/finetune_whisper.py LoRA script, train/preprocess_features.py, and server/ WebSocket scaffold all done
-Last activity: 2026-02-26 — Plan 02-02 complete (train/finetune_whisper.py); LoRA fine-tuning script with EarlyStoppingCallback, gradient-checkpointing guards, and PEFT correctness requirements
+Phase: 3 of 4 (Model Export and Quality Gate) — IN PROGRESS
+Plan: 1 of 3 in Phase 3 — COMPLETE (03-01 scripts/merge_and_export.py done)
+Status: Phase 2 complete (all 3 plans); Phase 3 Plan 01 complete — LoRA merge + CT2 conversion script ready
+Last activity: 2026-02-28 — Plan 03-01 complete (scripts/merge_and_export.py); LoRA merge, CTranslate2 int8 conversion, faster-whisper load validation
 
-Progress: [█████░░░░░] 50%
+Progress: [██████░░░░] 58%
 
 ## Performance Metrics
 
@@ -41,6 +41,7 @@ Progress: [█████░░░░░] 50%
 | Phase 02-fine-tuning-pipeline P01 | 2 | 2 tasks | 3 files |
 | Phase 02-fine-tuning-pipeline P03 | 15 | 3 tasks | 4 files |
 | Phase 02-fine-tuning-pipeline P02 | 3 | 1 task | 1 file |
+| Phase 03-model-export-and-quality-gate P01 | 5 | 1 task | 4 files |
 
 ## Accumulated Context
 
@@ -72,6 +73,9 @@ Recent decisions affecting current work:
 - [Phase 02-fine-tuning-pipeline]: Plan 02-02: DataCollatorSpeechSeq2SeqWithPadding defined inside main() — class references torch.Tensor; moves with deferred imports to enable local importability
 - [Phase 02-fine-tuning-pipeline]: Plan 02-02: forced_decoder_ids set on BOTH model.config AND model.generation_config — they are separate objects in Transformers 4.36+; only setting one causes generation mismatch at eval
 - [Phase 02-fine-tuning-pipeline]: Plan 02-02: PEFT init order is mandatory — use_cache=False then enable_input_require_grads() then get_peft_model() — wrong order causes gradient_checkpointing RuntimeError
+- [Phase 03-model-export-and-quality-gate]: Plan 03-01: ct2-transformers-converter cannot read PEFT adapter format — LoRA merge into standard HF checkpoint mandatory before CT2 conversion
+- [Phase 03-model-export-and-quality-gate]: Plan 03-01: --skip-validation flag added so merge+convert can run on Kaggle (without cv_pa_prepared dataset); validation done locally
+- [Phase 03-model-export-and-quality-gate]: Plan 03-01: int8 quantization in CT2 conversion matches compute_type='int8' in server/ws_server.py for consistency
 
 ### Pending Todos
 
@@ -85,6 +89,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-02-26
-Stopped at: Completed 02-02-PLAN.md — train/finetune_whisper.py LoRA fine-tuning script; 02-02-SUMMARY.md created; all Phase 2 plans now complete
+Last session: 2026-02-28
+Stopped at: Completed 03-01-PLAN.md — scripts/merge_and_export.py LoRA merge + CT2 conversion script; 03-01-SUMMARY.md created
 Resume file: None
