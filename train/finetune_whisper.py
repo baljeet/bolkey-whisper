@@ -4,7 +4,7 @@ LoRA fine-tuning script for whisper-small on Punjabi (Common Voice).
 Designed to run on Kaggle P100 or Colab T4.
 Prerequisites:
   1. pip install -r train/training-requirements.txt
-  2. python -m train.preprocess_features  (produces data/cv_pa_features_cached/)
+  2. python -m train.preprocess_features --kathbath-hf-limit 5000  (produces data/combined_pa_features_cached/)
   3. python -m train.finetune_whisper
 
 Produces: ./whisper-small-pa-lora/  (PEFT adapter checkpoint)
@@ -23,7 +23,12 @@ from typing import Any, Dict, List, Union
 MODEL_NAME = "openai/whisper-small"
 LANGUAGE = "Panjabi"      # Whisper internal name for <|pa|> token — NOT "Punjabi"
 TASK = "transcribe"
-FEATURES_PATH = "data/cv_pa_features_cached"
+# Prefer combined CV+Kathbath features; fall back to CV-only
+FEATURES_PATH = (
+    "data/combined_pa_features_cached"
+    if os.path.exists("data/combined_pa_features_cached")
+    else "data/cv_pa_features_cached"
+)
 OUTPUT_DIR = "./whisper-small-pa-lora"
 
 
@@ -133,10 +138,10 @@ def main():
     # Covers: encoder self-attention, decoder self-attention, decoder cross-attention
     # ------------------------------------------------------------------
     lora_config = LoraConfig(
-        r=16,
-        lora_alpha=32,
-        target_modules=["q_proj", "v_proj"],
-        lora_dropout=0.1,
+        r=32,
+        lora_alpha=64,
+        target_modules=["q_proj", "k_proj", "v_proj", "out_proj"],
+        lora_dropout=0.05,
         bias="none",
         task_type=TaskType.SEQ_2_SEQ_LM,
     )
@@ -173,8 +178,8 @@ def main():
         per_device_train_batch_size=8,
         gradient_accumulation_steps=2,        # effective batch size 16
         learning_rate=1e-4,
-        warmup_steps=50,
-        max_steps=500,                        # ~10 epochs over 808 examples; EarlyStopping cuts it
+        warmup_steps=200,                     # ~5% of 1500 steps; longer warmup for larger dataset
+        max_steps=1500,                       # ~4 epochs over ~5800 combined examples; EarlyStopping cuts it
         gradient_checkpointing=True,
         fp16=True,
         eval_strategy="steps",                # NOT "evaluation_strategy" — deprecated in Transformers 4.41+
