@@ -45,7 +45,8 @@ def parse_args():
                         "Use on Kaggle to avoid a separate dataset upload.")
     p.add_argument("--force", action="store_true",
                    help="Re-extract even if output already cached.")
-    return p.parse_args()
+    # parse_known_args ignores Jupyter/Colab kernel args injected into sys.argv
+    return p.parse_known_args()[0]
 
 
 def load_kathbath_from_disk(path):

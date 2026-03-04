@@ -28,7 +28,8 @@ def parse_args():
                    help=f"Output directory. Default: {OUTPUT_PATH}")
     p.add_argument("--force", action="store_true",
                    help="Re-download even if output already exists.")
-    return p.parse_args()
+    # parse_known_args ignores Jupyter/Colab kernel args injected into sys.argv
+    return p.parse_known_args()[0]
 
 
 def normalize_split(split):
