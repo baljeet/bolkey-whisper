@@ -104,26 +104,18 @@ def main():
     from datasets import load_from_disk, Audio, concatenate_datasets, DatasetDict
     from transformers import WhisperProcessor
 
-    # Guard: CV dataset must exist
-    if not Path(args.cv_path).exists():
+    cv_available = Path(args.cv_path).exists()
+
+    # CV is optional when Kathbath is the primary source
+    if not cv_available and not combining:
         print(f"ERROR: {args.cv_path} not found.")
         print("Run: python -m preprocess.download_cv")
         sys.exit(1)
+    if not cv_available:
+        print(f"CV dataset not found at {args.cv_path} — using Kathbath only.")
 
     print(f"Loading processor: {MODEL_NAME} (language={LANGUAGE}, task={TASK})")
     processor = WhisperProcessor.from_pretrained(MODEL_NAME, language=LANGUAGE, task=TASK)
-
-    # Load Common Voice
-    print(f"Loading CV dataset from {args.cv_path} ...")
-    cv = load_from_disk(args.cv_path)
-    cv = cv.cast_column("audio", Audio(sampling_rate=SAMPLE_RATE))
-
-    # Load Kathbath (optional)
-    kb = None
-    if use_kathbath_disk:
-        kb = load_kathbath_from_disk(args.kathbath_path)
-    elif use_kathbath_hf:
-        kb = load_kathbath_from_hf(args.kathbath_hf_limit)
 
     # Feature extraction
     def prepare_dataset(batch):
@@ -141,24 +133,45 @@ def main():
             num_proc=1,
         )
 
-    print("Extracting log-mel features from Common Voice ...")
-    cv_feat = {split: extract(cv[split]) for split in cv.keys()}
+    # Load and extract Kathbath
+    kb_feat = None
+    if combining:
+        kb = None
+        if use_kathbath_disk:
+            kb = load_kathbath_from_disk(args.kathbath_path)
+        elif use_kathbath_hf:
+            kb = load_kathbath_from_hf(args.kathbath_hf_limit)
+        if kb is not None:
+            print("Extracting log-mel features from Kathbath ...")
+            kb_feat = {split: extract(kb[split]) for split in kb.keys()}
 
-    if kb is not None:
-        print("Extracting log-mel features from Kathbath ...")
-        kb_feat = {split: extract(kb[split]) for split in kb.keys()}
+    # Load and extract Common Voice
+    cv_feat = None
+    if cv_available:
+        print(f"Loading CV dataset from {args.cv_path} ...")
+        cv = load_from_disk(args.cv_path)
+        cv = cv.cast_column("audio", Audio(sampling_rate=SAMPLE_RATE))
+        print("Extracting log-mel features from Common Voice ...")
+        cv_feat = {split: extract(cv[split]) for split in cv.keys()}
 
-        # Merge: train + validation from both; keep CV test as-is
-        combined_train = concatenate_datasets(
-            [cv_feat["train"], kb_feat["train"]]
-        ).shuffle(seed=42)
-        combined_val = concatenate_datasets(
-            [cv_feat["validation"], kb_feat["validation"]]
-        )
+    # Build final dataset
+    if cv_feat is not None and kb_feat is not None:
+        # Both sources: merge train+val, keep CV test
         dataset = DatasetDict({
-            "train": combined_train,
-            "validation": combined_val,
+            "train": concatenate_datasets(
+                [cv_feat["train"], kb_feat["train"]]
+            ).shuffle(seed=42),
+            "validation": concatenate_datasets(
+                [cv_feat["validation"], kb_feat["validation"]]
+            ),
             "test": cv_feat["test"],
+        })
+    elif kb_feat is not None:
+        # Kathbath only: use its train/validation; no test split
+        dataset = DatasetDict({
+            "train": kb_feat["train"].shuffle(seed=42),
+            "validation": kb_feat["validation"],
+            "test": kb_feat["validation"],  # reuse val as test proxy
         })
     else:
         dataset = DatasetDict(cv_feat)
